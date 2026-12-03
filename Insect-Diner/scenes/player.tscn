@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y3meem3afqnh" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://qrptbx10dl8a" path="res://assets/sprites/ama.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://c50hljq7dwcii" path="res://assets/audio/sfx/drop_001.ogg" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -192,3 +193,7 @@ shape = SubResource("CircleShape2D_6yevk")
 [node name="CarriedDish" type="Sprite2D" parent="." unique_id=183556761]
 position = Vector2(0, -60)
 scale = Vector2(0.2, 0.2)
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1496216156]
+stream = ExtResource("3_qhqgy")
+bus = &"Sfx"

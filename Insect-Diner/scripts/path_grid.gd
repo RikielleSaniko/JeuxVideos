@@ -125,9 +125,10 @@ func find_path(start : Vector2i, goal: Vector2i) -> Array:
 					open_set.append(neighbor)
 	return []
 
-	
 
 func _draw() -> void:
+	if !DebugOverlay.is_active:
+		return
 	for row in row_count:
 		for column in column_count:
 			var corner : Vector2 = Vector2(FLOOR_RECT.position.x + column * CELL_SIZE, FLOOR_RECT.position.y + row * CELL_SIZE)

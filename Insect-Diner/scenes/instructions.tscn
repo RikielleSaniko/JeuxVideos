@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://homeot0gr0rh"]
+
+[ext_resource type="Script" uid="uid://cgic1o83ylqs7" path="res://scripts/instructions.gd" id="1_7631i"]
+[ext_resource type="Texture2D" uid="uid://krh3lj23xlx" path="res://assets/sprites/salle_fond.png" id="1_gosh8"]
+[ext_resource type="Texture2D" uid="uid://csmod1inhlshn" path="res://assets/sprites/panel_frame.png" id="2_dt5x2"]
+[ext_resource type="Texture2D" uid="uid://ds2tqcb8suvun" path="res://assets/sprites/Instructions/icon_ama.png" id="3_e121d"]
+[ext_resource type="Texture2D" uid="uid://c12qtoc8y4cdl" path="res://assets/sprites/bouton_normal.png" id="3_jxc20"]
+[ext_resource type="Texture2D" uid="uid://c4qxhmlulyuf1" path="res://assets/sprites/Instructions/icon_client.png" id="4_7631i"]
+[ext_resource type="Texture2D" uid="uid://b1vp4x8vwyxiy" path="res://assets/sprites/bouton_appuye.png" id="4_nqnh2"]
+[ext_resource type="Texture2D" uid="uid://djurvsrmclj22" path="res://assets/sprites/Instructions/icon_commande.png" id="5_vb0mi"]
+[ext_resource type="Texture2D" uid="uid://ctfv0pfw5oanr" path="res://assets/sprites/bouton_survol.png" id="5_vlgeb"]
+[ext_resource type="Texture2D" uid="uid://xxu6ef75en7g" path="res://assets/sprites/Instructions/icon_objectif.png" id="6_27g8h"]
+[ext_resource type="Texture2D" uid="uid://b8vw5k110ev20" path="res://assets/sprites/Instructions/icon_patience.png" id="7_lf3kh"]
+[ext_resource type="Texture2D" uid="uid://cgk6aq5hhtdbn" path="res://assets/sprites/Instructions/icon_touches.png" id="8_gudti"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n4gs6"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+content_margin_right = 50.0
+content_margin_bottom = 50.0
+texture = ExtResource("2_dt5x2")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+
+[node name="Instructions" type="Control" unique_id=836229153]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7631i")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1556016869]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_gosh8")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1269474751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=2112584692]
+custom_minimum_size = Vector2(1000, 800)
+layout_mode = 0
+offset_left = 268.0
+offset_top = 112.0
+offset_right = 1268.0
+offset_bottom = 912.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_n4gs6")
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=1823229701]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/Content" unique_id=1090820542]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_font_sizes/font_size = 30
+text = "Comment jouer"
+horizontal_alignment = 1
+
+[node name="Steps" type="VBoxContainer" parent="Panel/Content" unique_id=981322217]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="ControlsRow" type="HBoxContainer" parent="Panel/Content/Steps" unique_id=1184881990]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ControlsIcon" type="TextureRect" parent="Panel/Content/Steps/ControlsRow" unique_id=2034256948]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("3_e121d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ControlsLabel" type="Label" parent="Panel/Content/Steps/ControlsRow" unique_id=2096365635]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "WASD / Flèches / joystick : déplacer Ama. Espace / bouton A : agir sur ce qui est le plus proche d'elle."
+autowrap_mode = 2
+
+[node name="ServiceRow" type="HBoxContainer" parent="Panel/Content/Steps" unique_id=1071898058]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Step1" type="VBoxContainer" parent="Panel/Content/Steps/ServiceRow" unique_id=893242189]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Step1Icon" type="TextureRect" parent="Panel/Content/Steps/ServiceRow/Step1" unique_id=2111959918]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 5
+texture = ExtResource("4_7631i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step1Label" type="Label" parent="Panel/Content/Steps/ServiceRow/Step1" unique_id=1337080918]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Appelle un client et installe-le à une table libre."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Arrow" type="Label" parent="Panel/Content/Steps/ServiceRow" unique_id=1683361087]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.22352941, 1)
+theme_override_font_sizes/font_size = 48
+text = "→"
+vertical_alignment = 1
+
+[node name="Step2" type="VBoxContainer" parent="Panel/Content/Steps/ServiceRow" unique_id=5716933]
+layout_mode = 2
+
+[node name="Step2Icon" type="TextureRect" parent="Panel/Content/Steps/ServiceRow/Step2" unique_id=1851032557]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 5
+texture = ExtResource("5_vb0mi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step2Label" type="Label" parent="Panel/Content/Steps/ServiceRow/Step2" unique_id=991824714]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Apporte-lui le plat de sa bulle. Les plats grisés ne sont pas encore débloqués."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Arrow2" type="Label" parent="Panel/Content/Steps/ServiceRow" unique_id=570437848]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.22352941, 1)
+theme_override_font_sizes/font_size = 48
+text = "→"
+vertical_alignment = 1
+
+[node name="Step3" type="VBoxContainer" parent="Panel/Content/Steps/ServiceRow" unique_id=1540487876]
+layout_mode = 2
+
+[node name="Step3Icon" type="TextureRect" parent="Panel/Content/Steps/ServiceRow/Step3" unique_id=45523252]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 5
+texture = ExtResource("6_27g8h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step3Label" type="Label" parent="Panel/Content/Steps/ServiceRow/Step3" unique_id=948287043]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Il mange et paie : atteins l'objectif d'argent !"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PatienceRow" type="HBoxContainer" parent="Panel/Content/Steps" unique_id=366602665]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PatienceIcon" type="TextureRect" parent="Panel/Content/Steps/PatienceRow" unique_id=23071775]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("7_lf3kh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PatienceLabel" type="Label" parent="Panel/Content/Steps/PatienceRow" unique_id=593186060]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Ne le fais pas trop attendre : à zéro de patience, il part fâché sans payer. 3 clients perdus = défaite."
+autowrap_mode = 2
+
+[node name="KeysRow" type="HBoxContainer" parent="Panel/Content/Steps" unique_id=1510927352]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="KeysIcon" type="TextureRect" parent="Panel/Content/Steps/KeysRow" unique_id=961405029]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("8_gudti")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeysLabel" type="Label" parent="Panel/Content/Steps/KeysRow" unique_id=2002147066]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "P : pause 
+M : sourdine "
+autowrap_mode = 2
+
+[node name="BackButton" type="TextureButton" parent="Panel/Content" unique_id=482229113]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_jxc20")
+texture_pressed = ExtResource("4_nqnh2")
+texture_hover = ExtResource("5_vlgeb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BackLabel" type="Label" parent="Panel/Content/BackButton" unique_id=371872088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23137255, 0.101960786, 0.03137255, 1)
+theme_override_font_sizes/font_size = 34
+text = "Retour"
+horizontal_alignment = 1
+vertical_alignment = 1

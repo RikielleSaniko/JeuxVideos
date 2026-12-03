@@ -31,12 +31,30 @@ const ARRIVAL_DISTANCE = 2.0
 @onready var order_bubble : Sprite2D = $OrderBubble
 @onready var dish_icon : Sprite2D = $OrderBubble/DishIcon
 @onready var patience_bar : ProgressBar = $PatienceBar
+@onready var served_sound : AudioStreamPlayer = $ServedSound
 
 var target : Vector2 = Vector2.ZERO
+const ARROW_LENGTH : float = 40.0
 
 func _ready() -> void:
 	if sprite_sheet:
 		change_sprite_sheet(sprite_sheet)
+
+func _process(_delta : float) -> void:
+	if DebugOverlay.is_active:
+		queue_redraw()
+
+func _draw() -> void:
+	if !DebugOverlay.is_active or path.is_empty():
+		return
+	var direction : Vector2 = (path[0] - global_position).normalized() * ARROW_LENGTH
+	draw_arrow(direction, Color.YELLOW)
+
+func draw_arrow(end : Vector2, color : Color) -> void:
+	draw_line(Vector2.ZERO, end, color, 3)
+	var back : Vector2 = end.normalized()
+	draw_line(end, end + back.rotated(deg_to_rad(150)) * 10, color, 3)
+	draw_line(end, end + back.rotated(deg_to_rad(-150)) * 10, color, 3)
 
 func get_animated_sprite() -> AnimatedSprite2D:
 	return animated_sprite
@@ -111,6 +129,7 @@ func interact(player) -> void:
 			is_waiting_for_dish = false
 			is_served = true
 			player.drop_dish()
+			served_sound.play()
 		return
 
 	if is_called or player.following_customer:
@@ -126,7 +145,7 @@ func can_interact(player) -> bool:
 
 func assign_chair(chair : Chair) -> void:
 	assigned_chair = chair
-	chair.customer = self # la chaise est réservée a l'instant
+	chair.customer = self 
 	move_to(chair.get_seat_position())
 
 func sit_on_chair() -> void:

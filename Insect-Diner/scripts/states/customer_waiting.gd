@@ -19,6 +19,5 @@ func physics_update(delta : float) -> void:
 	if customer.walk_towards_target(delta):
 		customer.play_animation("idle")
 
-# cacher la barre en quiitant la file
 func exit() -> void:
 	customer.hide_patience()

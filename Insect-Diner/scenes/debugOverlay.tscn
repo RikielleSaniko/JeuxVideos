@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://rayknrfxebcx"]
+
+[ext_resource type="Script" uid="uid://n6sphcuv4pt1" path="res://scripts/debug_overlay.gd" id="1_4sxvf"]
+
+[node name="DebugOverlay" type="CanvasLayer" unique_id=170755805]
+process_mode = 3
+layer = 100
+visible = false
+script = ExtResource("1_4sxvf")
+
+[node name="InfoLabel" type="Label" parent="." unique_id=391972109]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -345.0
+offset_top = -855.0
+offset_right = -5.0
+offset_bottom = -715.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2

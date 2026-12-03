@@ -11,7 +11,6 @@ func enter() -> void:
 	customer.hide_order()
 	customer.hide_patience()
 	customer.play_animation("angry")
-	print(customer.animated_sprite.sprite_frames.get_animation_names())
 	customer.left_angry.emit()
 
 	if !customer.is_called:

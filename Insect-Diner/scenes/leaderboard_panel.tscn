@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dwbywj86jh174"]
+
+[ext_resource type="Texture2D" uid="uid://csmod1inhlshn" path="res://assets/sprites/panel_frame.png" id="1_7wfek"]
+[ext_resource type="Script" uid="uid://dqdyyscsgdy71" path="res://scripts/leaderboard_panel.gd" id="1_56t8t"]
+[ext_resource type="Texture2D" uid="uid://c12qtoc8y4cdl" path="res://assets/sprites/bouton_normal.png" id="1_s3cwb"]
+[ext_resource type="Texture2D" uid="uid://b1vp4x8vwyxiy" path="res://assets/sprites/bouton_appuye.png" id="2_7wfek"]
+[ext_resource type="Texture2D" uid="uid://ctfv0pfw5oanr" path="res://assets/sprites/bouton_survol.png" id="3_56t8t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wke0n"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+content_margin_right = 50.0
+content_margin_bottom = 50.0
+texture = ExtResource("1_7wfek")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+
+[node name="LeaderboardPanel" type="Control" unique_id=952520742]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_56t8t")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1682056237]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.3137255)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=233027335]
+custom_minimum_size = Vector2(800, 640)
+layout_mode = 0
+offset_left = 368.0
+offset_top = 170.0
+offset_right = 1168.0
+offset_bottom = 810.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_wke0n")
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=517216513]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/Content" unique_id=1965371608]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_font_sizes/font_size = 30
+text = "Meilleurs temps"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="Panel/Content" unique_id=1360423080]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_selected_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_colors/font_unselected_color = Color(1, 0.95686275, 0.8627451, 1)
+theme_override_font_sizes/font_size = 22
+current_tab = 2
+
+[node name="Journée 1" type="GridContainer" parent="Panel/Content/Tabs" unique_id=332141873]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 14
+columns = 3
+metadata/_tab_index = 0
+
+[node name="Journée 2" type="GridContainer" parent="Panel/Content/Tabs" unique_id=779696204]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 14
+columns = 3
+metadata/_tab_index = 1
+
+[node name="Journée 3" type="GridContainer" parent="Panel/Content/Tabs" unique_id=188289309]
+layout_mode = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 14
+columns = 3
+metadata/_tab_index = 2
+
+[node name="BackButton" type="TextureButton" parent="Panel/Content" unique_id=1882876316]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("1_s3cwb")
+texture_pressed = ExtResource("2_7wfek")
+texture_hover = ExtResource("3_56t8t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BackLabel" type="Label" parent="Panel/Content/BackButton" unique_id=175382847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23137255, 0.101960786, 0.03137255, 1)
+theme_override_font_sizes/font_size = 34
+text = "Retour"
+horizontal_alignment = 1
+vertical_alignment = 1

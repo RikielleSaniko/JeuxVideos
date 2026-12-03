@@ -46,6 +46,7 @@ layout_mode = 2
 texture_normal = ExtResource("3_qcl6i")
 texture_pressed = ExtResource("4_nxt0m")
 texture_hover = ExtResource("5_2xgxd")
+texture_focused = ExtResource("5_2xgxd")
 
 [node name="Label" type="Label" parent="Fond/Boutons/StartButton" unique_id=2111112550]
 layout_mode = 1
@@ -66,6 +67,7 @@ layout_mode = 2
 texture_normal = ExtResource("3_qcl6i")
 texture_pressed = ExtResource("4_nxt0m")
 texture_hover = ExtResource("5_2xgxd")
+texture_focused = ExtResource("5_2xgxd")
 
 [node name="Label" type="Label" parent="Fond/Boutons/OptionsButton" unique_id=722315234]
 layout_mode = 1
@@ -86,6 +88,7 @@ layout_mode = 2
 texture_normal = ExtResource("3_qcl6i")
 texture_pressed = ExtResource("4_nxt0m")
 texture_hover = ExtResource("5_2xgxd")
+texture_focused = ExtResource("5_2xgxd")
 
 [node name="Label" type="Label" parent="Fond/Boutons/QuitButton" unique_id=306442096]
 layout_mode = 1
@@ -99,3 +102,5 @@ theme_override_font_sizes/font_size = 34
 text = "Quitter"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=256675495]

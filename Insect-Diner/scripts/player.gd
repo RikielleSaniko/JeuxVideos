@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var acceleration: float = 10.0
 @onready var interaction_area : Area2D = $InteractionArea
 @onready var carried_dish_sprite : Sprite2D = $CarriedDish
+@onready var pickup_sound : AudioStreamPlayer = $PickupSound
+
 var following_customer : Customer = null
 var carried_dish : String = ""
 
@@ -43,8 +45,7 @@ func _physics_process(delta : float) -> void:
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, acceleration * delta)
 
-	# Pour pointer vers la souris
-	# look_at(get_global_mouse_position())
+	
 	update_animation(direction)
 
 	move_and_slide()
@@ -75,7 +76,7 @@ func take_dish(dish_name, texture) -> void :
 	carried_dish = dish_name
 	carried_dish_sprite.texture = texture
 	carried_dish_sprite.visible = true
-
+	pickup_sound.play()
 func drop_dish() -> void:
 	carried_dish = ""
 	carried_dish_sprite.visible = false

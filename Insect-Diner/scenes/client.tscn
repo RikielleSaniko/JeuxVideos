@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://1x5xl6lq2rq0" path="res://scripts/states/customer_eating.gd" id="10_ik056"]
 [ext_resource type="Texture2D" uid="uid://bs66y6e14jc12" path="res://assets/sprites/beignets_miel_3.png" id="11_ik056"]
 [ext_resource type="Script" uid="uid://dvi7c0v7kvgn" path="res://scripts/states/customer_angry.gd" id="11_ta3x6"]
+[ext_resource type="AudioStream" uid="uid://dl87nurpn1acb" path="res://assets/audio/sfx/confirmation_001.ogg" id="14_u5oxf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oaus0"]
 atlas = ExtResource("1_5f806")
@@ -235,7 +236,7 @@ script = ExtResource("1_4tr0r")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=479924488]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_6yevk")
-animation = &"walk_down"
+animation = &"angry"
 offset = Vector2(0, -140)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1357207707 node_paths=PackedStringArray("initial_state")]
@@ -299,3 +300,7 @@ offset_top = -150.0
 offset_right = 30.0
 offset_bottom = -142.0
 show_percentage = false
+
+[node name="ServedSound" type="AudioStreamPlayer" parent="." unique_id=1648119314]
+stream = ExtResource("14_u5oxf")
+bus = &"Sfx"

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bi0vgjv4ljasp"]
+
+[ext_resource type="Script" uid="uid://crom2umxx0ynm" path="res://scripts/audio_manager.gd" id="1_8qd8g"]
+[ext_resource type="AudioStream" uid="uid://djtccbesb4bkm" path="res://assets/audio/sfx/click_001.ogg" id="2_liach"]
+
+[node name="AudioManager" type="Node2D" unique_id=1505156500]
+process_mode = 3
+script = ExtResource("1_8qd8g")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=746084999]
+bus = &"Music"
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="." unique_id=1057620294]
+stream = ExtResource("2_liach")
+bus = &"Sfx"

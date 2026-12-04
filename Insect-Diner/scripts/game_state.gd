@@ -30,7 +30,7 @@ const LEVELS = [
 		
 ]
 
-var current_level : int = 1
+var current_level : int = 0
 var last_won : bool = 0
 var last_money : int = 0
 var difficulty : int = 1 

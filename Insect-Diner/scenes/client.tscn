@@ -236,7 +236,7 @@ script = ExtResource("1_4tr0r")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=479924488]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_6yevk")
-animation = &"angry"
+animation = &"sit_side"
 offset = Vector2(0, -140)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1357207707 node_paths=PackedStringArray("initial_state")]
@@ -303,4 +303,3 @@ show_percentage = false
 
 [node name="ServedSound" type="AudioStreamPlayer" parent="." unique_id=1648119314]
 stream = ExtResource("14_u5oxf")
-bus = &"Sfx"
